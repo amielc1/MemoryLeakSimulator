@@ -1,0 +1,16 @@
+﻿<Window x:Class="MemoryLeakSimulator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Memory Leak Simulator" Height="300" Width="400">
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" >
+        
+        <TextBlock Name="txtMemory" Text="Current Memory: 0 MB" FontSize="16" FontWeight="Bold"/>
+        
+        <Button Content="Open Leaky Window (Adds 10MB)" Click="BtnOpenWindow_Click" Padding="10"/>
+        
+        <Button Content="Force Garbage Collection" Click="BtnGC_Click" Padding="10" Background="#FFDDDD"/>
+        
+        <TextBlock Text="Instructions: Open 5-10 windows. Close them manually. Then click Force GC. Watch memory NOT go down." 
+                   TextWrapping="Wrap" Width="300" Foreground="Gray" Margin="0,20,0,0"/>
+    </StackPanel>
+</Window>
