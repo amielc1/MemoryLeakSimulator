@@ -56,6 +56,12 @@ namespace MemoryLeakSimulator
             var length = data.Length; 
         }
         
+        // Finalizer for demonstration - logs when the object is actually collected
+        ~LeakyWindow()
+        {
+            System.Diagnostics.Debug.WriteLine("[DEBUG_LOG] LeakyWindow Finalized!");
+        }
+        
         // NOTE: To fix Trap #1, we should have added:
         // protected override void OnClosed(EventArgs e)
         // {
