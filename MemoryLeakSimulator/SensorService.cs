@@ -11,7 +11,7 @@ public class SensorService
     public static readonly SensorService Instance = new();
 
     // The event that causes the leak if subscribers don't unsubscribe
-    public event Action<BitmapSource> ImageReceived;
+    public event Action<BitmapSource>? ImageReceived;
 
     private int _imageCounter = 0;
 
