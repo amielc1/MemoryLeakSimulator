@@ -26,6 +26,11 @@ namespace MemoryLeakSimulator
             win.Show();
         }
 
+        private void BtnSimulateData_Click(object sender, RoutedEventArgs e)
+        {
+            SensorService.Instance.SimulateIncomingData();
+        }
+
         private void BtnGC_Click(object sender, RoutedEventArgs e)
         {
             // Force aggressive Garbage Collection to prove the leak is real.

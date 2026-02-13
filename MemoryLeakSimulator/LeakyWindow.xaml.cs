@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using System.Windows.Media.Imaging;
+using System.Windows;
 
 namespace MemoryLeakSimulator
 {
@@ -18,11 +19,11 @@ namespace MemoryLeakSimulator
             // We subscribe to a global singleton event.
             // BAD PRACTICE: We are NOT unsubscribing in 'Closed' or 'Unloaded'.
             // The SensorService now holds a reference to this Window instance.
-            SensorService.Instance.DataReceived += OnSensorDataReceived;
+            SensorService.Instance.ImageReceived += OnSensorImageReceived;
                 
             // this.Closed += (s, e) => 
             // {
-            //      SensorService.Instance.DataReceived -= OnSensorDataReceived;
+            //      SensorService.Instance.ImageReceived -= OnSensorImageReceived;
             // };
             
             // ○ GC Root (Static Variable) ::LeakyWindow 
@@ -50,10 +51,11 @@ namespace MemoryLeakSimulator
             // };
         }
 
-        private void OnSensorDataReceived(string data)
+        private void OnSensorImageReceived(BitmapSource image)
         {
-            // Just a dummy handler to keep the reference alive
-            var length = data.Length; 
+            // Update the UI with the received data
+            imgData.Source = image;
+            txtData.Text = $"Image received at {System.DateTime.Now}";
         }
         
         // Finalizer for demonstration - logs when the object is actually collected
@@ -63,9 +65,9 @@ namespace MemoryLeakSimulator
         }
         
         // NOTE: To fix Trap #1, we should have added:
-        // protected override void OnClosed(EventArgs e)
+        // protected override void OnClosed(System.EventArgs e)
         // {
-        //     SensorService.Instance.DataReceived -= OnSensorDataReceived;
+        //     SensorService.Instance.ImageReceived -= OnSensorImageReceived;
         //     base.OnClosed(e);
         // }
     }
