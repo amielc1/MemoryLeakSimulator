@@ -1,9 +1,13 @@
-﻿<Window x:Class="MemoryLeakSimulator.LeakyWindow"
+<Window x:Class="MemoryLeakSimulator.LeakyWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Leaky Window - Memory Monitor" Height="450" Width="400"
+        xmlns:local="clr-namespace:MemoryLeakSimulator"
+        Title="Diagnostic Window - [ACTIVE LEAK]" Height="500" Width="400"
         MinHeight="300" MinWidth="300"
-        WindowStartupLocation="CenterScreen">
+        WindowStartupLocation="CenterOwner"
+        Background="#222" Foreground="#EEE"
+        local:LeakyBehavior.IsTrackingEnabled="True">
+
     <Grid Margin="15">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -12,27 +16,25 @@
         </Grid.RowDefinitions>
 
         <!-- Header Section -->
-        <StackPanel Grid.Row="0" Margin="0,0,0,15">
-            <TextBlock Text="⚠️ Heavy Memory Leak Demonstration" 
-                       FontSize="16" FontWeight="Bold" Foreground="DarkRed"
-                       HorizontalAlignment="Center" Margin="0,0,0,5"/>
-            <TextBlock Text="This window is designed to leak memory. Even if closed, it remains in memory due to unmanaged event subscriptions." 
-                       TextWrapping="Wrap" HorizontalAlignment="Center" TextAlignment="Center"
-                       FontSize="12" Foreground="#555"/>
-        </StackPanel>
+        <Border Grid.Row="0" BorderBrush="#500" BorderThickness="1" Background="#300" Padding="10" Margin="0,0,0,15">
+            <StackPanel>
+                <TextBlock Text="WARNING: MEMORY RETENTION ACTIVE"
+                           FontSize="14" FontWeight="Bold" Foreground="#FF5555"
+                           HorizontalAlignment="Center"/>
+                <TextBlock Text="Closing this window will NOT release its memory."
+                           TextWrapping="Wrap" HorizontalAlignment="Center" TextAlignment="Center"
+                           FontSize="11" Foreground="#CCC" Margin="0,5,0,0"/>
+            </StackPanel>
+        </Border>
 
         <!-- Image Content Section (Responsive) -->
-        <GroupBox Grid.Row="1" Header="Live Sensor Feed" Padding="10">
-            <Grid Background="#F9F9F9">
-                <Image Name="imgData" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center">
-                    <Image.Effect>
-                        <DropShadowEffect BlurRadius="10" ShadowDepth="2" Opacity="0.3"/>
-                    </Image.Effect>
-                </Image>
+        <GroupBox Grid.Row="1" Header="Live Sensor Feed" Padding="10" Foreground="#AAA" BorderBrush="#444">
+            <Grid Background="#111">
+                <Image Name="imgData" Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"/>
                 
                 <!-- Placeholder when no image is present -->
-                <TextBlock Text="No Data" VerticalAlignment="Center" HorizontalAlignment="Center"
-                           FontSize="20" Foreground="#DDD" IsHitTestVisible="False">
+                <TextBlock Text="AWAITING SIGNAL..." VerticalAlignment="Center" HorizontalAlignment="Center"
+                           FontSize="16" Foreground="#444" IsHitTestVisible="False" FontFamily="Consolas">
                     <TextBlock.Style>
                         <Style TargetType="TextBlock">
                             <Setter Property="Visibility" Value="Collapsed"/>
@@ -48,10 +50,44 @@
         </GroupBox>
 
         <!-- Status Footer -->
-        <Border Grid.Row="2" Background="#F0F0F0" CornerRadius="3" Margin="0,15,0,0" Padding="8">
-            <TextBlock Name="txtData" Text="Waiting for data..." 
-                       TextWrapping="Wrap" HorizontalAlignment="Center" 
-                       Foreground="DarkBlue" FontWeight="SemiBold"/>
-        </Border>
+        <StackPanel Grid.Row="2" Margin="0,15,0,0">
+            <TextBlock Text="ACTIVE RETENTION PATHS:" FontSize="11" Foreground="#888" Margin="0,0,0,5"/>
+
+            <Border Background="#333" Padding="5" Margin="0,0,0,2">
+                <DockPanel>
+                    <TextBlock Text="[EVENT]" Foreground="Cyan" FontFamily="Consolas" Width="60"/>
+                    <TextBlock Text="SensorService.ImageReceived" Foreground="#CCC"/>
+                    <TextBlock Text="CONNECTED" Foreground="#0F0" HorizontalAlignment="Right" FontWeight="Bold"/>
+                </DockPanel>
+            </Border>
+
+            <Border Background="#333" Padding="5" Margin="0,0,0,2">
+                <DockPanel>
+                    <TextBlock Text="[STATIC]" Foreground="Cyan" FontFamily="Consolas" Width="60"/>
+                    <TextBlock Text="ImageBufferRepository.History" Foreground="#CCC"/>
+                    <TextBlock Text="APPENDING" Foreground="#0F0" HorizontalAlignment="Right" FontWeight="Bold"/>
+                </DockPanel>
+            </Border>
+
+            <Border Background="#333" Padding="5" Margin="0,0,0,2">
+                <DockPanel>
+                    <TextBlock Text="[BINDING]" Foreground="Cyan" FontFamily="Consolas" Width="60"/>
+                    <TextBlock Text="LeakyBehavior.TrackedObjects" Foreground="#CCC"/>
+                    <TextBlock Text="LOCKED" Foreground="#F55" HorizontalAlignment="Right" FontWeight="Bold"/>
+                </DockPanel>
+            </Border>
+
+            <Border Background="#333" Padding="5">
+                <DockPanel>
+                    <TextBlock Text="[TIMER]" Foreground="Cyan" FontFamily="Consolas" Width="60"/>
+                    <TextBlock Text="DispatcherTimer (100ms)" Foreground="#CCC"/>
+                    <TextBlock Text="RUNNING" Foreground="#0F0" HorizontalAlignment="Right" FontWeight="Bold"/>
+                </DockPanel>
+            </Border>
+
+            <TextBlock Name="txtData" Text="Status: Idle"
+                       TextWrapping="Wrap" HorizontalAlignment="Right"
+                       Foreground="#666" FontSize="10" Margin="0,5,0,0"/>
+        </StackPanel>
     </Grid>
 </Window>
